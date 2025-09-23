@@ -1,0 +1,12 @@
+{
+  "location": "New Delhi, Delhi, India",
+  "temp_C": "32",
+  "feels_like_C": "36",
+  "humidity_pct": "63",
+  "wind_kph": "15",
+  "wind_dir": "NW",
+  "description": "Haze",
+  "source": "wttr.in",
+  "scraped_at_utc": "2025-09-09T14:38:45Z",
+  "requested_city": "delhi"
+}

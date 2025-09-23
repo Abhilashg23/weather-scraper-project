@@ -1,0 +1,43 @@
+location,temp_C,feels_like_C,humidity_pct,wind_kph,wind_dir,description,source,scraped_at_utc,requested_city
+"Maisuru, Karnataka, India",22,25,85,17,WSW,Clear,wttr.in,2025-09-04T15:59:01Z,mysore
+"Dubai, Dubai, United Arab Emirates",37,48,37,29,E,Clear,wttr.in,2025-09-04T15:59:25Z,banglore
+"Dubai, Dubai, United Arab Emirates",37,48,37,29,E,Clear,wttr.in,2025-09-04T15:59:26Z,banglore
+"New Delhi, Delhi, India",27,30,89,10,NNE,"Thunderstorm in vicinity, mist, rain with thunderstorm",wttr.in,2025-09-04T16:00:01Z,Delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:02Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:04Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:04Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:05Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:06Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:06Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:06Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:06Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:07Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:07Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:07Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:07Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:37:07Z,delhi
+"New Delhi, Delhi, India",32,36,63,15,NW,Haze,wttr.in,2025-09-09T14:38:45Z,delhi
+"Maisuru, Karnataka, India",25,26,77,10,WSW,Patchy rain nearby,wttr.in,2025-09-09T14:40:51Z,mysore
+"Maisuru, Karnataka, India",25,26,77,10,WSW,Patchy rain nearby,wttr.in,2025-09-09T14:41:30Z,Maisuru
+"Rabat, , Morocco",23,25,65,18,WNW,Partly cloudy,wttr.in,2025-09-09T14:41:52Z,Hassan
+"Rabat, , Morocco",23,25,65,18,WNW,Partly cloudy,wttr.in,2025-09-09T14:42:05Z,Hassan
+"Chalakudi, Kerala, India",28,35,79,6,WNW,Mist,wttr.in,2025-09-09T14:42:39Z,Kerala
+"Chalakudi, Kerala, India",28,35,79,6,WNW,Mist,wttr.in,2025-09-09T14:43:25Z,kerala
+"Piriyapatna, Karnataka, India",19,19,98,5,WNW,Fog,wttr.in,2025-09-09T14:48:29Z,571107
+"Maisuru, Karnataka, India",22,22,94,18,WSW,Light rain shower,wttr.in,2025-09-17T16:33:04Z,Mysore
+"Maisuru, Karnataka, India",22,22,94,13,WSW,Light rain shower,wttr.in,2025-09-17T16:33:10Z,570001
+"Rabat, , Morocco",27,28,66,10,NNW,Sunny,wttr.in,2025-09-17T16:33:22Z,Hassan
+"Hassan, Karnataka, India",20,20,98,11,WSW,Heavy rain,wttr.in,2025-09-17T16:35:32.753954Z,Hassan
+"Maisuru, Karnataka, India",22,22,94,13,WSW,Light rain shower,wttr.in,2025-09-17T16:35:39.887210Z,570001
+"Chikmagalur, Karnataka, India",20,20,96,6,WNW,Moderate or heavy rain shower,wttr.in,2025-09-17T16:35:49.676068Z,Chikmagalur
+"Sakleshpur, Karnataka, India",20,20,98,11,WSW,Heavy rain,wttr.in,2025-09-17T16:35:57.412329Z,Sakleshpur
+"Hubli, Karnataka, India",23,25,93,17,W,Patchy light drizzle,wttr.in,2025-09-17T16:37:13.729266Z,Hubli
+"Hassan, Karnataka, India",20,20,98,11,WSW,Heavy rain,wttr.in,2025-09-17T16:38:10.226102Z,Hassan
+"Maisuru, Karnataka, India",22,22,94,13,WSW,Light rain shower,wttr.in,2025-09-17T16:38:15.791334Z,570001
+"Sakleshpur, Karnataka, India",20,20,98,11,WSW,Heavy rain,wttr.in,2025-09-17T16:38:23.600594Z,Sakleshpur
+"Bangalore, Karnataka, India",25,27,79,9,WSW,Partly cloudy,wttr.in,2025-09-17T16:38:34.282293Z,Bengaluru
+"Hassan, Karnataka, India",20,20,98,11,WSW,Heavy rain,wttr.in (fallback),2025-09-17T16:47:45.132394Z,Hassan
+"Hassan, Karnataka, India",20.0,20.0,98,11.0,WSW,Heavy rain,wttr.in (fallback),2025-09-17T16:54:16.696246Z,Hassan
+"Hassan, Karnataka, India",20.0,20.0,98,11.0,WSW,Heavy rain,wttr.in (fallback),2025-09-17T16:57:35.362469Z,Hassan
+"Bangalore, Karnataka, India",25.0,27.0,79,9.0,WSW,Partly cloudy,wttr.in (fallback),2025-09-17T16:57:46.475682Z,Bangalore
+"Hassan, Karnataka, India",20.0,20.0,98,11.0,WSW,Heavy rain,wttr.in (fallback),2025-09-17T17:05:18.938160Z,Hassan

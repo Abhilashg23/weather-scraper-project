@@ -1,0 +1,12 @@
+{
+  "location": "Chalakudi, Kerala, India",
+  "temp_C": "28",
+  "feels_like_C": "35",
+  "humidity_pct": "79",
+  "wind_kph": "6",
+  "wind_dir": "WNW",
+  "description": "Mist",
+  "source": "wttr.in",
+  "scraped_at_utc": "2025-09-09T14:43:25Z",
+  "requested_city": "kerala"
+}

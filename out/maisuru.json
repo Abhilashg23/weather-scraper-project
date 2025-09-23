@@ -1,0 +1,12 @@
+{
+  "location": "Maisuru, Karnataka, India",
+  "temp_C": "25",
+  "feels_like_C": "26",
+  "humidity_pct": "77",
+  "wind_kph": "10",
+  "wind_dir": "WSW",
+  "description": "Patchy rain nearby",
+  "source": "wttr.in",
+  "scraped_at_utc": "2025-09-09T14:41:30Z",
+  "requested_city": "Maisuru"
+}

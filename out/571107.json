@@ -1,0 +1,12 @@
+{
+  "location": "Piriyapatna, Karnataka, India",
+  "temp_C": "19",
+  "feels_like_C": "19",
+  "humidity_pct": "98",
+  "wind_kph": "5",
+  "wind_dir": "WNW",
+  "description": "Fog",
+  "source": "wttr.in",
+  "scraped_at_utc": "2025-09-09T14:48:29Z",
+  "requested_city": "571107"
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Report - {{ report.location }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'weather-blue': '#3B82F6',
+                        'weather-dark': '#1E293B',
+                        'weather-light': '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+            min-height: 100vh;
+        }
+        .weather-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-bounce-in {
+            animation: bounceIn 0.8s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.8); }
+        }
+        .weather-icon {
+            font-size: 4rem;
+            background: linear-gradient(45deg, #3B82F6, #1D4ED8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: float 3s ease-in-out infinite;
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .tile-hover {
+            transition: all 0.3s ease;
+        }
+        .tile-hover:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Header -->
+    <header class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-cloud-sun text-3xl text-white"></i>
+                    <h1 class="text-3xl font-bold text-white">Weather Report</h1>
+                </div>
+                <a href="/" class="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-colors">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Search
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        {% if report.error %}
+        <!-- Error State -->
+        <div class="max-w-2xl mx-auto">
+            <div class="weather-card rounded-2xl shadow-2xl p-8 text-center">
+                <div class="text-red-500 text-6xl mb-4">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Weather Data Unavailable</h2>
+                <p class="text-gray-600 mb-6">{{ report.error }}</p>
+                <a href="/" class="bg-weather-blue text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition-colors">
+                    Try Another Location
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <!-- Weather Report -->
+        <div class="max-w-6xl mx-auto">
+            <!-- Current Weather Card -->
+            <div class="weather-card rounded-2xl shadow-2xl p-8 mb-8 fade-in">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="text-center md:text-left mb-6 md:mb-0">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">{{ report.location }}</h2>
+                        <p class="text-gray-600 mb-4">{{ report.current_conditions.weather_description }}</p>
+                        <div class="flex items-center justify-center md:justify-start space-x-4 text-sm text-gray-600">
+                            <span><i class="fas fa-clock mr-1"></i> {{ report.scraped_at_utc[:19] }}</span>
+                            <span><i class="fas fa-database mr-1"></i> {{ report.source }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="weather-icon mb-2">
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="text-6xl font-bold text-gray-800 mb-2 animate-pulse">
+                            {{ "%.1f"|format(report.current_conditions.temperature_c|float) }}°
+                        </div>
+                        <div class="text-gray-600 animate-fade-in">
+                            Feels like {{ "%.1f"|format(report.current_conditions.feels_like_c|float) }}°C
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Details Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="weather-card rounded-xl p-6 text-center fade-in tile-hover animate-bounce-in" style="animation-delay: 0.1s;">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 animate-float">
+                        <i class="fas fa-tint text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Humidity</h3>
+                    <p class="text-2xl font-bold text-blue-600 animate-glow">{{ report.current_conditions.humidity|int }}%</p>
+                </div>
+                
+                <div class="weather-card rounded-xl p-6 text-center fade-in tile-hover animate-bounce-in" style="animation-delay: 0.2s;">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 animate-float">
+                        <i class="fas fa-wind text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Wind Speed</h3>
+                    <p class="text-2xl font-bold text-green-600 animate-glow">{{ "%.1f"|format(report.current_conditions.wind_speed_kmph|float) }} km/h</p>
+                    <p class="text-sm text-gray-600">{{ report.current_conditions.wind_direction }}</p>
+                </div>
+                
+                <div class="weather-card rounded-xl p-6 text-center fade-in tile-hover animate-bounce-in" style="animation-delay: 0.3s;">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 animate-float">
+                        <i class="fas fa-compress-arrows-alt text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Pressure</h3>
+                    <p class="text-2xl font-bold text-purple-600 animate-glow">{{ report.current_conditions.pressure|int }} mb</p>
+                </div>
+                
+                <div class="weather-card rounded-xl p-6 text-center fade-in tile-hover animate-bounce-in" style="animation-delay: 0.4s;">
+                    <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 animate-float">
+                        <i class="fas fa-eye text-2xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Visibility</h3>
+                    <p class="text-2xl font-bold text-orange-600 animate-glow">{{ "%.1f"|format(report.current_conditions.visibility|float) }} km</p>
+                </div>
+            </div>
+
+            <!-- 3-Day Forecast -->
+            <div class="weather-card rounded-2xl shadow-2xl p-8 mb-8 fade-in animate-slide-up">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center animate-fade-in">
+                    <i class="fas fa-calendar-alt mr-2 animate-float"></i>
+                    3-Day Forecast
+                </h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    {% for day in report.forecast[:3] %}
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 text-center tile-hover animate-bounce-in" style="animation-delay: {{ loop.index0 * 0.2 }}s;">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-2 animate-fade-in">{{ day.day }}</h4>
+                        <p class="text-gray-600 text-sm mb-4 animate-fade-in">{{ day.date }}</p>
+                        
+                        <div class="weather-icon text-4xl mb-4 animate-float">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        
+                        <div class="text-3xl font-bold text-gray-800 mb-2 animate-glow">
+                            {{ "%.1f"|format(day.max_temp_c|float) }}°
+                        </div>
+                        <div class="text-gray-600 mb-2 animate-fade-in">
+                            High: {{ "%.1f"|format(day.max_temp_c|float) }}°C
+                        </div>
+                        <div class="text-gray-600 mb-4 animate-fade-in">
+                            Low: {{ "%.1f"|format(day.min_temp_c|float) }}°C
+                        </div>
+                        
+                        <div class="text-sm text-gray-600 animate-fade-in">
+                            <div class="mb-1">{{ day.weather_description }}</div>
+                            <div class="flex justify-center space-x-4 text-xs">
+                                <span><i class="fas fa-sun mr-1"></i> {{ day.sun_hours }}h</span>
+                                <span><i class="fas fa-thermometer-half mr-1"></i> UV {{ day.uv_index }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="weather-card rounded-xl p-6 fade-in tile-hover animate-bounce-in" style="animation-delay: 0.5s;">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 animate-fade-in">
+                        <i class="fas fa-sun mr-2 animate-float"></i>
+                        Sun Information
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between animate-fade-in">
+                            <span class="text-gray-600">Sunrise</span>
+                            <span class="font-semibold animate-glow">{{ report.current_conditions.sunrise }}</span>
+                        </div>
+                        <div class="flex justify-between animate-fade-in">
+                            <span class="text-gray-600">Sunset</span>
+                            <span class="font-semibold animate-glow">{{ report.current_conditions.sunset }}</span>
+                        </div>
+                        <div class="flex justify-between animate-fade-in">
+                            <span class="text-gray-600">Cloud Cover</span>
+                            <span class="font-semibold animate-glow">{{ report.current_conditions.cloud_cover }}%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="weather-card rounded-xl p-6 fade-in tile-hover animate-bounce-in" style="animation-delay: 0.6s;">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 animate-fade-in">
+                        <i class="fas fa-info-circle mr-2 animate-float"></i>
+                        Data Quality
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between animate-fade-in">
+                            <span class="text-gray-600">Source</span>
+                            <span class="font-semibold animate-glow">{{ report.source }}</span>
+                        </div>
+                        <div class="flex justify-between animate-fade-in">
+                            <span class="text-gray-600">Quality</span>
+                            <span class="font-semibold capitalize animate-glow">{{ report.data_quality }}</span>
+                        </div>
+                        <div class="flex justify-between animate-fade-in">
+                            <span class="text-gray-600">Last Updated</span>
+                            <span class="font-semibold text-sm animate-glow">{{ report.scraped_at_utc[:19] }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Section -->
+            <div class="weather-card rounded-2xl shadow-2xl p-8 text-center fade-in animate-slide-up tile-hover">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 animate-fade-in">Download Weather Report</h3>
+                <p class="text-gray-600 mb-6 animate-fade-in">Get a PDF version of this weather report</p>
+                <a href="/download/{{ filename }}" 
+                   class="bg-gradient-to-r from-weather-blue to-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg inline-block animate-bounce-in animate-glow">
+                    <i class="fas fa-download mr-2 animate-float"></i>
+                    Download PDF Report
+                </a>
+            </div>
+    </div>
+        {% endif %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/10 backdrop-blur-md border-t border-white/20 mt-12">
+        <div class="container mx-auto px-4 py-6">
+            <div class="text-center text-white/80">
+                <p>&copy; 2025 Weather Scraper. Enhanced with modern web technologies.</p>
+                <p class="text-sm mt-2">Powered by OpenWeatherMap API & Tailwind CSS</p>
+    </div>
+  </div>
+    </footer>
+
+    <script>
+        // Add fade-in animation to elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

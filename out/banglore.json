@@ -1,0 +1,12 @@
+{
+  "location": "Dubai, Dubai, United Arab Emirates",
+  "temp_C": "37",
+  "feels_like_C": "48",
+  "humidity_pct": "37",
+  "wind_kph": "29",
+  "wind_dir": "E",
+  "description": "Clear",
+  "source": "wttr.in",
+  "scraped_at_utc": "2025-09-04T15:59:26Z",
+  "requested_city": "banglore"
+}
